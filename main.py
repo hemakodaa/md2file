@@ -8,8 +8,8 @@ MD_FOLDER = "md_files"
 parser = argparse.ArgumentParser(
     prog="md2line", description="Splice YT transcript result into lines"
 )
-parser.add_argument("-p", "--path", type=str)
-parser.add_argument("-a", "--all", action="store_true")
+parser.add_argument("-p", "--path", type=str, help="Splice one file")
+parser.add_argument("-d", "--dir", type=str, help="Splice all files in a given dir", metavar="DIR")
 args = parser.parse_args()
 
 
@@ -37,9 +37,9 @@ def one_file(p):
 
 
 def main():
-    if not args.all and not args.path:
-        exit(print(parser.print_help()))
-    if args.all:
+    if not args.dir and not args.path:
+        exit(parser.print_help())
+    if args.dir:
         many_files()
     if args.path:
         one_file(args.path)
